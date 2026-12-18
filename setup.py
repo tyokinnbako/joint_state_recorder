@@ -29,6 +29,7 @@ setup(
     entry_points={
         'console_scripts': [
             'recorder = joint_state_recorder.recorder:main',
+            'player = joint_state_recorder.player:main',
         ],
     },
 )
