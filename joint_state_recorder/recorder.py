@@ -63,6 +63,7 @@ class Recorder(Node):
             return
 
         stamp_ns = msg.header.stamp.sec * 10 ** 9 + msg.header.stamp.nanosec
+        # stamp=0なら受信時刻で代用
         if stamp_ns == 0:
             stamp_ns = self.get_clock().now().nanoseconds
         if self.start_ns is None:

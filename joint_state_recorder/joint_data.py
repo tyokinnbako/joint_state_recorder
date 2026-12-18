@@ -6,6 +6,7 @@ import math
 import os
 
 import matplotlib
+# AggじゃないとCIで落ちる
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 
@@ -107,6 +108,7 @@ def compute_stats(joint_names, rows):
     stats = []
     for i, name in enumerate(joint_names):
         values = [row[i + 1] for row in rows]
+        # デカい値でinf回避
         mean = sum(value / len(values) for value in values)
         stats.append((name, min(values), max(values), mean))
     return stats

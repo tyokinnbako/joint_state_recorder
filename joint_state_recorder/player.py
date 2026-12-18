@@ -71,6 +71,7 @@ class Player(Node):
     def on_timer(self):
         now = time.monotonic()
         if self.play_start is None:
+            # 起動直後は先頭が落ちるので少し待つ
             no_subscriber = self.publisher.get_subscription_count() == 0
             if no_subscriber and now - self.wait_start < SUBSCRIBER_WAIT_SEC:
                 return

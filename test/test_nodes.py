@@ -31,6 +31,7 @@ def start_node(executable, params, log_path):
     for key, value in params.items():
         command += ['-p', f'{key}:={value}']
     with open(log_path, 'w') as log_file:
+        # 子プロセスごとSIGINTで止める用
         process = subprocess.Popen(
             command, stdout=log_file, stderr=subprocess.STDOUT, start_new_session=True)
     return process
