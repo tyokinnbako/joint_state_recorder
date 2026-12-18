@@ -56,7 +56,7 @@ $ source ~/ros2_ws/install/setup.bash
 
 ### 再生する（`player`）
 
-同梱のサンプル CSV を指定して `/joint_states` へ出版します（終了するときは `Ctrl + C` を押します）。
+同梱のサンプル CSV を指定して `/joint_states` へ出版します（終了するときは `Ctrl+C` を押します）。
 
 ```bash
 $ ros2 run joint_state_recorder player --ros-args -p csv_path:=$(ros2 pkg prefix joint_state_recorder)/share/joint_state_recorder/examples/sample_joint_states.csv -p speed:=0.5 -p loop:=true
