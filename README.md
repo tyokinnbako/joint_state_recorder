@@ -48,6 +48,20 @@ $ sudo apt install -y python3-matplotlib
 
 ## 使い方
 
+### 再生する（`player`）
+
+同梱のサンプル CSV を指定して `/joint_states` へ出版します。
+
+```bash
+$ ros2 run joint_state_recorder player --ros-args -p csv_path:=$(ros2 pkg prefix joint_state_recorder)/share/joint_state_recorder/examples/sample_joint_states.csv -p speed:=0.5 -p loop:=true
+```
+
+別端末で出版内容を確認できます。
+
+```bash
+$ ros2 topic echo /joint_states
+```
+
 ### 記録する（`recorder`）
 
 1つ目の端末で `recorder` を起動します。
@@ -56,25 +70,22 @@ $ sudo apt install -y python3-matplotlib
 $ ros2 run joint_state_recorder recorder --ros-args -p output_dir:=.
 ```
 
-2つ目の端末で記録の開始と停止を行います。
+2つ目の端末で記録を開始します。
 
 ```bash
 $ ros2 service call /recorder/start std_srvs/srv/Trigger {}
+```
+
+3つ目の端末で `/joint_states` へ関節角度を流します（実機がない場合は同梱の `player` を使います）。
+
+```bash
+$ ros2 run joint_state_recorder player --ros-args -p csv_path:=$(ros2 pkg prefix joint_state_recorder)/share/joint_state_recorder/examples/sample_joint_states.csv
+```
+
+再生が終わったら、2つ目の端末で記録を停止して CSV・PNG・TXT を出力します。
+
+```bash
 $ ros2 service call /recorder/stop std_srvs/srv/Trigger {}
-```
-
-### 再生する（`player`）
-
-同梱のサンプル CSV（`examples/sample_joint_states.csv`）を使って再生できます。
-
-```bash
-$ ros2 run joint_state_recorder player --ros-args -p csv_path:=examples/sample_joint_states.csv -p speed:=0.5 -p loop:=true
-```
-
-別端末で出版内容を確認できます。
-
-```bash
-$ ros2 topic echo /joint_states
 ```
 
 ## 出力ファイル
@@ -97,8 +108,10 @@ joint3: 0.550000, 1.000000, 0.775000
 ワークスペースのルートでビルドとテストを実行します。
 
 ```bash
-$colcon build --packages-select joint_state_recorder$ source install/setup.bash
-$colcon test --packages-select joint_state_recorder$ colcon test-result --verbose
+$ colcon build --packages-select joint_state_recorder
+$ source install/setup.bash
+$ colcon test --packages-select joint_state_recorder
+$ colcon test-result --verbose
 ```
 
 ## ライセンス

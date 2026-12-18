@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Akira Niitsuma
+# SPDX-License-Identifier: MIT
+
 name: test
 
 on: [push, pull_request]
